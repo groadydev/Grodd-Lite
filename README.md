@@ -1,6 +1,6 @@
 # Grodd Lite
 
-**Grodd** is a small companion with a sprout on its head. Grodd Lite is Grodd in one HTML
+**Grodd** is a small desk companion. Grodd Lite is Grodd in one HTML
 file that you open in Chrome, with nothing to install. It is made for Chromebooks, and
 works on any computer with Chrome.
 
