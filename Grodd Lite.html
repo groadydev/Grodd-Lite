@@ -2908,10 +2908,13 @@ function think() {
   mirror.hear(live);
   $('what').textContent = hasSong() && S.view === 'player' ? on.title + (on.artist ? ' – ' + on.artist : '') : me(); $('reason').textContent = reason;
 }
-// Goes on to the next screen that has something to show.
+// Goes on to the next screen that has something to show. While there is music, one press
+// swaps Grodd and the player, and pressing again at once goes on from there.
+let stepped = -Infinity;
 function press() {
   if (note) return say('');
-  const i = VIEWS.findIndex(v => v[0] === S.view);
+  let i = VIEWS.findIndex(v => v[0] === S.view); const again = now() - stepped < 700; stepped = now();
+  if (i < 2 && hasSong()) { if (!again) return set('view', VIEWS[1 - i][0]); i = 1; }
   for (let n = 1; n <= VIEWS.length; n++) { const v = VIEWS[(i + n) % VIEWS.length][0]; if (v === 'player' && !hasSong() || v === 'weather' && !weather()) continue; return set('view', v); }
 }
 
@@ -2992,7 +2995,7 @@ async function picoFile() {
 // --------------------------------------------------------------- new versions
 // version.json says which one is the newest, and each version has its own tag, so an old
 // copy of the page can never come along with a new number.
-const VERSION = '1.0.1', SOURCE = 'https://raw.githubusercontent.com/groadydev/Grodd-Lite/';
+const VERSION = '1.0.2', SOURCE = 'https://raw.githubusercontent.com/groadydev/Grodd-Lite/';
 let newest = null, updating = '';
 const newer = (a, b) => { const [x, y] = [a, b].map(v => v.split('.').map(Number)); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
 async function check(quiet) {
